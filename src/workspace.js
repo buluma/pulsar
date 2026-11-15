@@ -42,6 +42,52 @@ function filePathMatchesGlob(filePath, matcher) {
   return matcher.negate ? true : false;
 }
 
+// Transform a pattern prior to handing it off to `minimatch`.
+function normalizePattern(rawPath) {
+  // On Windows, a user may write a pattern with either `\` or `/` as the path
+  // separator. We accept both, and convert to `/` here, once, up front. Every
+  // check below can then assume `/`.
+  //
+  // This conversion is load-bearing, not cosmetic. Inside a _pattern_,
+  // `minimatch` treats `\` as an escape character rather than as a separator,
+  // so `b-dir\*.js` would otherwise match only a file literally named
+  // `b-dir*.js`. `minimatch` used to do this conversion on our behalf; when it
+  // stopped doing so in v5, every backslashed pattern silently stopped
+  // matching anything.
+  //
+  // The trade-off is that `\` can no longer escape a glob metacharacter on
+  // Windows — which is the same trade-off `minimatch` itself used to make. The
+  // paths we match _against_ are still normalized by `minimatch`, so only the
+  // pattern side needs this.
+  if (path.sep !== '/') {
+    rawPath = rawPath.split(path.sep).join('/');
+  }
+
+  // Strip any trailing path separator.
+  if (rawPath.endsWith('/')) {
+    rawPath = rawPath.substring(0, rawPath.length - 1);
+  }
+
+  // Keep any path negation separate from the rest, since it needs to stay at
+  // the beginning no matter what.
+  let negation = '';
+  if (rawPath.startsWith('!')) {
+    rawPath = rawPath.slice(1);
+    negation = '!';
+  }
+
+  // If a user searches for (e.g.) `*.js`, we want to search all `.js` files
+  // anywhere in the project, not just in the root. That means we should treat
+  // patterns as implicitly prepending `**/` if they contain no path separators.
+  //
+  // NOTE: This is stricter than VS Code's approach, which is to prepend `**/`
+  // to _all_ patterns unless the user specifically opts out by starting a
+  // path with `/`. This would make plenty of sense for us, but would be a
+  // change in behavior, so for now we're going with this as a compromise.
+  let prefix = rawPath.includes('/') ? '' : '**/';
+  return `${negation}${prefix}${rawPath}`;
+}
+
 // Given a path pattern like `foo/bar/baz` and a list of the current root path
 // basenames, reinterprets the path pattern and decides which root(s) it refers
 // to.
@@ -70,21 +116,33 @@ function filePathMatchesGlob(filePath, matcher) {
 // If `foo` _is not_ in `rootBasenames`, pattern `!foo/bar` will remain as-is;
 // `[null, '!foo/bar']` will be returned.
 //
-function extractProjectRootsFromPathPattern (pathPattern, rootBasenames) {
+function extractProjectRootsFromPathPattern(pathPattern, rootBasenames) {
   let negated = pathPattern.startsWith('!');
   if (negated) {
     pathPattern = pathPattern.substring(1);
   }
   let prefix = negated ? '!' : '';
-  let normalized = path.normalize(pathPattern);
   let originalPathPattern = pathPattern;
   if (pathPattern === "") return [null, ""];
+
+  // Normalize the pattern, then express it with `/` separators, so that the
+  // logic below has only one separator to consider. A user on Windows may
+  // write either separator, and a pattern written with `/` contains no
+  // `path.sep` at all; so testing for `path.sep` alone would treat
+  // `some-root/foo` as though it had no separator, make `some-root/foo` the
+  // root basename, match no root, and silently apply the pattern to _every_
+  // root instead of the one the user named.
+  let normalized = path.normalize(pathPattern);
+  if (path.sep !== '/') {
+    normalized = normalized.split(path.sep).join('/');
+  }
+
   let rootBasename;
-  if (!pathPattern.includes(path.sep)) {
-    rootBasename = pathPattern;
+  let index = normalized.indexOf('/');
+  if (index === -1) {
+    rootBasename = normalized;
     pathPattern = "";
   } else {
-    let index = normalized.indexOf(path.sep);
     rootBasename = normalized.substring(0, index);
     pathPattern = normalized.slice(index + 1);
   }
@@ -95,14 +153,15 @@ function extractProjectRootsFromPathPattern (pathPattern, rootBasenames) {
   return [null, `${prefix}${originalPathPattern}`];
 }
 
-function getBasenamesFromProjectRoots () {
+function getBasenamesFromProjectRoots() {
   let roots = atom.project.getPaths();
   return roots.map(r => path.basename(r));
 }
 
 const CACHED_MINIMATCH_INSTANCES = new Map();
 
-function minimatchInstanceForPattern(pattern) {
+function minimatchInstanceForPattern(rawPattern) {
+  let pattern = normalizePattern(rawPattern);
   if (!CACHED_MINIMATCH_INSTANCES.has(pattern)) {
     let instance = new Minimatch(pattern, { flipNegate: true });
     CACHED_MINIMATCH_INSTANCES.set(pattern, instance);
@@ -636,6 +695,13 @@ module.exports = class Workspace extends Model {
   }
 
   didChangeActivePaneItem(item) {
+    // An editor's file may have been restored while the editor was in the
+    // background. This is a last resort for files that no project watcher has
+    // seen restored.
+    if (this.isTextEditor(item)) {
+      this.project.resurrectBufferIfDeleted(item.getBuffer());
+    }
+
     this.updateWindowTitle();
     this.updateDocumentEdited();
     if (this.activeItemSubscriptions) this.activeItemSubscriptions.dispose();
@@ -1289,18 +1355,19 @@ module.exports = class Workspace extends Model {
 
           const container = this.paneContainers[location] || this.getCenter();
           pane = container.getActivePane();
+          const splitParams = { activate: options.activatePane !== false };
           switch (options.split) {
             case 'left':
               pane = pane.findLeftmostSibling();
               break;
             case 'right':
-              pane = pane.findOrCreateRightmostSibling();
+              pane = pane.findOrCreateRightmostSibling(splitParams);
               break;
             case 'up':
               pane = pane.findTopmostSibling();
               break;
             case 'down':
-              pane = pane.findOrCreateBottommostSibling();
+              pane = pane.findOrCreateBottommostSibling(splitParams);
               break;
           }
         }
@@ -1322,15 +1389,12 @@ module.exports = class Workspace extends Model {
         pane.activate();
       }
 
-      let initialColumn = 0;
-      let initialLine = 0;
-      if (!Number.isNaN(options.initialLine)) {
-        initialLine = options.initialLine;
-      }
-      if (!Number.isNaN(options.initialColumn)) {
-        initialColumn = options.initialColumn;
-      }
-      if (initialLine >= 0 || initialColumn >= 0) {
+      const hasInitialLine = typeof options.initialLine === 'number' && !Number.isNaN(options.initialLine) && options.initialLine >= 0;
+      const hasInitialColumn = typeof options.initialColumn === 'number' && !Number.isNaN(options.initialColumn) && options.initialColumn >= 0;
+      const initialLine = hasInitialLine ? options.initialLine : 0;
+      const initialColumn = hasInitialColumn ? options.initialColumn : 0;
+
+      if (hasInitialLine || hasInitialColumn) {
         if (typeof item.setCursorBufferPosition === 'function') {
           item.setCursorBufferPosition([initialLine, initialColumn]);
         }
@@ -2423,9 +2487,13 @@ module.exports = class Workspace extends Model {
 
     const searchPromise = Promise.all(allSearches);
 
-    let defaultMatchers = options.paths ?
-      options.paths.map((inclusion) => minimatchInstanceForPattern(inclusion)) :
-      null;
+    let defaultMatchers = null;
+    if (options.paths) {
+      defaultMatchers = options.paths
+        // Filter out "empty string" ("") path segments that somehow make it here
+        .filter(p => !!p)
+        .map(inclusion => minimatchInstanceForPattern(inclusion));
+    }
 
     const customMatchers = new Map();
     for (let [dir, inclusions] of customInclusionsForDirectory) {

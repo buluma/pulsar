@@ -6,6 +6,252 @@
 
 ## [Unreleased]
 
+## 1.133.1
+
+* Fix a crash when opening a file on Linux caused by two conflicting versions of `libstdc++` being loaded at once.
+
+### Pulsar
+
+- Rework Linux builds to use a `manylinux_2_28` image with `gcc-toolset` [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1686)
+- Ensure Playwright tests run serially [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1689)
+
+## 1.133.0
+
+### Pulsar
+
+- Dispose more thoroughly when a `WASMTreeSitterLanguageMode` is destroyed [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1676)
+- Update dependency dompurify to v3.4.17 [SECURITY] [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1651)
+- Update dependency joi to v17.13.8 [SECURITY] [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1657)
+- [language-gfm] Add inline injection for table cells [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1674)
+- [language-clojure] Inject `cpp/raw` in Clojure dialect Jank [@mauricioszabo](https://github.com/pulsar-edit/pulsar/pull/1670)
+- Remove context menu and shell entries for Pulsar during uninstallation [@VeryUsual](https://github.com/pulsar-edit/pulsar/pull/1403)
+- [welcome] Add macOS-specific guidance for installing shell commands [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1671)
+- Skip downloading Chromium on test-and-upload CI jobs [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1672)
+- Fix Invalid Point error when opening files without position [@asiloisad](https://github.com/pulsar-edit/pulsar/pull/1412)
+- Fix behavior of `atom.openPath` [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1667)
+- [background-tips] Add `package.json` convention for tip registration and redistribute tips [@asiloisad](https://github.com/pulsar-edit/pulsar/pull/1417)
+- Fix Windows context menu options not persisting across restarts [redux] [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1666)
+- Implement `editor:paste-without-reindenting` [@icecream17](https://github.com/pulsar-edit/pulsar/pull/1229)
+- Ensure clicks on overlay scrollbars are not forwarded to the editor [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1665)
+- [autocomplete-html] Update completion data [@catscarlet](https://github.com/pulsar-edit/pulsar/pull/1660)
+- Fix `Cannot read properties of undefined (reading 'languageScopeId')` [@mauricioszabo](https://github.com/pulsar-edit/pulsar/pull/1640)
+- Bump the `terminal` package to v0.4.0 [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1663)
+- Add new behaviors and appearance around deleted files [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1588)
+- Fix markdown image `src` transformation in some usages [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1375)
+- Tree-sitter fixes, 1.133.0 edition [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1577)
+- Add missing `shell` methods on `atom` global [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1564)
+- Bump `ppm` to latest version [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1659)
+- Restore configurability to filesystem watchers… and add `@parcel/watcher` as an option [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1572)
+- Ensure uniqueness of window state keys [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1509)
+- Bump `@pulsar-edit/keyboard-layout` [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1653)
+- fix: add new and old class syntax to perl grammar [@rawleyfowler](https://github.com/pulsar-edit/pulsar/pull/1648)
+- Add back Windows editor tests [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1645)
+- Bump Electron to 32.3.3 [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1600)
+- Fix some outdated links to atom api and old pulsar docs [@Daeraxa](https://github.com/pulsar-edit/pulsar/pull/1548)
+- Update notification issue template [@Daeraxa](https://github.com/pulsar-edit/pulsar/pull/1550)
+- Fix the `--target`/`-t` option of `yarn dist`… and eliminate the positional `[platform]` argument [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1593)
+- Update dependency postcss to v8.5.23 [SECURITY] [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1631)
+- Update dependency minimatch to v5.1.8 [SECURITY] [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1642)
+- Update dependency @babel/core to v7.29.6 [SECURITY] [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1628)
+- Update dependency dompurify to v3.4.13 [SECURITY] [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1629)
+- Update dependency markdown-it to v14 [SECURITY] [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1633)
+- Update dependency joi to v17.13.6 [SECURITY] [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1641)
+- [autocomplete-plus] Resolve an automatically-inserted suggestion… before insertion so that all its metadata is known (like `additionalTextEdits`) [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1638)
+- Update dependency minimatch to v5 [SECURITY] [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1634)
+- Change `Pane::saveItems` to return a promise… that resolves when all items have been saved [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1596)
+- Grab Linux binaries from artifacts rather than putting them in the cache [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1637)
+- Add a branded sidebar image to the Windows installer and improve icon [@hovancik](https://github.com/pulsar-edit/pulsar/pull/1617)
+- [autocomplete-plus] Ensure editor is re-focused… after the user selects a suggestion via the mouse [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1552)
+- [settings-view] Fix rendering of setting descriptions with line breaks… so that each section is wrapped in a P tag when appropriate [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1620)
+- Fix Markdown table-of-contents links [@hovancik](https://github.com/pulsar-edit/pulsar/pull/1613)
+- settings-view: Improve search accuracy with native fuzzyMatcher [@asiloisad](https://github.com/pulsar-edit/pulsar/pull/1416)
+- 📝 Update docs: replace Atom references with Pulsar [ci skip] [@hovancik](https://github.com/pulsar-edit/pulsar/pull/1607)
+- Pin to specific `node-gyp` [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1608)
+- Pin to `windows-2022` when building binaries [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1599)
+- Fixed opening up diffs for a worktree [@mauricioszabo](https://github.com/pulsar-edit/pulsar/pull/1556)
+- Remove deprecated keyword from atom-ui styles [@Daeraxa](https://github.com/pulsar-edit/pulsar/pull/1549)
+- Add `editor:select-subword` command [@asiloisad](https://github.com/pulsar-edit/pulsar/pull/1547)
+- Set up ARM64 bin building in GitHub Actions [@DeeDeeG](https://github.com/pulsar-edit/pulsar/pull/1589)
+
+### document-register-element
+
+- Remove broken symlink [@DeeDeeG](https://github.com/pulsar-edit/document-register-element/pull/3)
+
+### @pulsar-edit/fuzzy-native
+
+- Rewrite in N-API [@savetheclocktower](https://github.com/pulsar-edit/fuzzy-native/pull/14)
+- CI: Update Node, and use matrix with org var to set Node version for `tests` workflow [@DeeDeeG](https://github.com/pulsar-edit/fuzzy-native/pull/12)
+- CI: Update `checkout` and `setup-node` actions to v6 [@DeeDeeG](https://github.com/pulsar-edit/fuzzy-native/pull/11)
+- Use C++20 [@savetheclocktower](https://github.com/pulsar-edit/fuzzy-native/pull/13)
+
+### @pulsar-edit/git-utils
+
+- Add a `.d.ts` file… and some tests to ensure the `.d.ts` document everything in the `Repository` interface (and nothing that isn't there) [@savetheclocktower](https://github.com/pulsar-edit/git-utils/pull/9)
+- Fix case sensitivity and realpath issues on Windows [@savetheclocktower](https://github.com/pulsar-edit/git-utils/pull/8)
+- Add `Repository::getSymbolicRefTarget` and `Repository::getRemoteHead` [@savetheclocktower](https://github.com/pulsar-edit/git-utils/pull/7)
+- Rewrite in N-API and update `libgit2` [@savetheclocktower](https://github.com/pulsar-edit/git-utils/pull/6)
+
+### @pulsar-edit/keyboard-layout
+
+- Fix crash on quit under X11 from uninitialized `waylandPoll` [@savetheclocktower](https://github.com/pulsar-edit/keyboard-layout/pull/8)
+
+### @pulsar-edit/pathwatcher
+
+- Introduce an alternative Linux implementation using `inotify`… _and_ an alternative Windows implementation! Both fit our feature set better than EFSW’s does and don't have the complexity of recursive watching [@savetheclocktower](https://github.com/pulsar-edit/node-pathwatcher/pull/7)
+- Fix the atomic-save bug [@savetheclocktower](https://github.com/pulsar-edit/node-pathwatcher/pull/6)
+
+### @pulsar-edit/spellchecker
+
+- Add NPM publishing workflow [@savetheclocktower](https://github.com/pulsar-edit/node-spellchecker/pull/5)
+- Decaf specs [@savetheclocktower](https://github.com/pulsar-edit/node-spellchecker/pull/4)
+- Rewrite in N-API [@savetheclocktower](https://github.com/pulsar-edit/node-spellchecker/pull/3)
+
+### @pulsar-edit/superstring
+
+- Add ASan in CI and fix some bugs [@savetheclocktower](https://github.com/pulsar-edit/superstring/pull/23)
+- Fix some bugs that cause minor annoyances… during the build process [@savetheclocktower](https://github.com/pulsar-edit/superstring/pull/22)
+
+### terminal
+
+- Define alternative `core:(copy|paste)` bindings on Windows/Linux… and notify the user about them the first time they use a keybinding that would ordinarily trigger one of those commands (so they know about the alternative keybindings!) [@savetheclocktower](https://github.com/pulsar-edit/terminal/pull/46)
+- Run Playwright tests in CI for shell integration [@savetheclocktower](https://github.com/pulsar-edit/terminal/pull/45)
+- Implement local path detection… including jumping to line/column when appropriate and interpreting relative paths in the context of `cwd` [@savetheclocktower](https://github.com/pulsar-edit/terminal/pull/42)
+- Integrate with common shells in order to track `cwd`… and support some other future features [@savetheclocktower](https://github.com/pulsar-edit/terminal/pull/41)
+- Support OSC 8 hyperlinks (and add tooltips) [@savetheclocktower](https://github.com/pulsar-edit/terminal/pull/25)
+- Ensure `open-*-dock` commands open in the correct locations [@savetheclocktower](https://github.com/pulsar-edit/terminal/pull/39)
+
+### @pulsar-edit/text-buffer
+
+- Make `resurrect` idempotent in more scenarios… so that it's safer to call when you don't know much about the buffer [@savetheclocktower](https://github.com/pulsar-edit/text-buffer/pull/20)
+- Make `resurrect` async… and make it behave more regularly with regard to pre-deletion state and post-deletion state [@savetheclocktower](https://github.com/pulsar-edit/text-buffer/pull/19)
+- Add the ability to trigger “resurrection” logic… to make it easier for other tools to tell us when one of our `isDeleted()` buffers has been resurrected [@savetheclocktower](https://github.com/pulsar-edit/text-buffer/pull/17)
+- Fix issue where `isDeleted` incorrectly returned `true`… when a buffer is newly created and set to a path that does not yet exist on disk [@savetheclocktower](https://github.com/pulsar-edit/text-buffer/pull/15)
+- Enhance deleted state [@savetheclocktower](https://github.com/pulsar-edit/text-buffer/pull/13)
+- Remove orphaned dependencies [@confused-Techie](https://github.com/pulsar-edit/text-buffer/pull/14)
+
+### ppm
+
+- Bump `ppm` to Node 20.18.1… and Electron 32.3.3 [@savetheclocktower](https://github.com/pulsar-edit/ppm/pull/182)
+- Use `proxy-agent` directly rather than via `superagent-proxy` [@UberNick](https://github.com/pulsar-edit/ppm/pull/181)
+- Fix `mv` not being able to move across volumes [@savetheclocktower](https://github.com/pulsar-edit/ppm/pull/180)
+- Chore: Update ppm licence file [@Daeraxa](https://github.com/pulsar-edit/ppm/pull/177)
+- Report errors from backend when a request fails (attempt 2) [@confused-Techie](https://github.com/pulsar-edit/ppm/pull/148)
+- Add “transpiled JavaScript” template [@savetheclocktower](https://github.com/pulsar-edit/ppm/pull/161)
+- Support branches other than "master" [@idleberg](https://github.com/pulsar-edit/ppm/pull/175)
+- Eliminate mv, ncp, wrench dependencies [@2colours](https://github.com/pulsar-edit/ppm/pull/164)
+- refactor: replace node url parser [@idleberg](https://github.com/pulsar-edit/ppm/pull/173)
+- Fix specs on Windows [Clean] [@confused-Techie](https://github.com/pulsar-edit/ppm/pull/171)
+
+
+## 1.132.1
+
+* Fix an issue where missing theme variables prevented the project window from initializing.
+
+### Pulsar
+
+- Fix: Add UI scrollbar variable fallbacks [@Daeraxa](https://github.com/pulsar-edit/pulsar/pull/1566)
+
+## 1.132.0
+
+* New `terminal` package! [@savetheclocktower]
+* New `editor.largeFileThreshold` setting that allows the user to configure the file-size threshold of the “large file mode” present in TextMate-style grammars. [@asiloisad]
+* New experimental setting: `core.promptOnConflict`. When enabled, Pulsar will ask for confirmation if you try to save an item while it’s in a “conflicted” state. You may decide whether to cancel or proceed with overwriting the file on disk. (For an editor, the “conflicted” state occurs if you open a file and make changes, but another program writes different contents to the file on disk before you can save your changes in Pulsar.) Since this setting is experimental, it is disabled by default… but we encourage users to enable it and help us test it!  [@savetheclocktower]
+* Minor Electron version increase to v30.5.1.
+
+### Pulsar
+
+- Bump `@pulsar-edit/fuzzy-native` to 1.3.1 [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1551)
+- Tree-sitter fixes, bonus 1.132 edition [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1545)
+- [find-and-replace] Ensure a pattern without any path separators will be applied against only the filename rather than the entire path. [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1544)
+- Bump our versions of `atom-keymap` and `underscore-plus`… including pointing all usages of `underscore-plus` to our new fork at `@pulsar-edit/underscore-plus` [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1543)
+- Bump `terminal` to `0.3.2` [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1539)
+- feat: Add `editor.largeFileThreshold` config for TextMate large file mode [@asiloisad](https://github.com/pulsar-edit/pulsar/pull/1413)
+- Cirrus: Update Rolling release token [@DeeDeeG](https://github.com/pulsar-edit/pulsar/pull/1542)
+- Resolve keyBindingCommand tooltip label lazily instead of at registration time [@asiloisad](https://github.com/pulsar-edit/pulsar/pull/1536)
+- fix: clamp cursor column during rendering to prevent display at invalid positions [@asiloisad](https://github.com/pulsar-edit/pulsar/pull/1414)
+- Hide empty file-info element in status bar [@asiloisad](https://github.com/pulsar-edit/pulsar/pull/1415)
+- Honor `activatePane: false` when `workspace.open` split creates a new pane [@asiloisad](https://github.com/pulsar-edit/pulsar/pull/1532)
+- Fix language-gfm setext header symbol queries [@bwanders](https://github.com/pulsar-edit/pulsar/pull/1537)
+- Cirrus: bump node from v16 to v20 [@DeeDeeG](https://github.com/pulsar-edit/pulsar/pull/1538)
+- Fix keyBindingCommand breaking function-based tooltip titles [@asiloisad](github.com/pulsar-edit/pulsar/pull/1516)
+- [find-and-replace] Fix project search regression when searching modified buffers. [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1499)
+- Guard against a user saving while the text buffer is conflicted by alerting them to the problem and giving them a choice between cancelling and overwriting the contents on disk. [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1478)
+- Chore: Restore org templates to repo [@Daeraxa](https://github.com/pulsar-edit/pulsar/pull/1527)
+- CI: Bump 'nick-fields/retry' to v4.0.0 (exact SHA) due to Node 20 Actions deprecation [@DeeDeeG](https://github.com/pulsar-edit/pulsar/pull/1528)
+- Add the new `terminal` package to core [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1373)
+- [ci] Run Package tests more appropriately [@confused-Techie](https://github.com/pulsar-edit/pulsar/pull/1508)
+- Use SHA256 Digest for RPM Build [@ChrisLeinbach](https://github.com/pulsar-edit/pulsar/pull/1522)
+- fix(deps): update dependency temp to ^0.9.0 [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1519)
+- chore(deps): update dependency temp to ^0.9.0 [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1518)
+- chore(deps): update dependency temp to ^0.9.0 [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1515)
+- chore(deps): update actions/upload-artifact action to v7 [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1514)
+- chore(deps): update actions/checkout action to v6 [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1513)
+- chore(deps): update actions/cache action to v5 [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1510)
+- fix(deps): update dependency minimatch to v3.1.4 [security] [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1500)
+- chore(deps): update dependency dompurify to v3.3.2 [security] [renovate (bot)](https://github.com/pulsar-edit/pulsar/pull/1503)
+- [exception-reporting] Remove core package [@confused-Techie](https://github.com/pulsar-edit/pulsar/pull/1486)
+- Improve "Project does not exist" popup [@kiskoza](https://github.com/pulsar-edit/pulsar/pull/954)
+- Bump Electron version to v30.5.1 [@DeeDeeG](https://github.com/pulsar-edit/pulsar/pull/1452)
+- Change timing of window focus when a new project is opened [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1492)
+- Ensure NodeJS version matches what we actually use [@confused-Techie](https://github.com/pulsar-edit/pulsar/pull/1436)
+- [build] Check Windows version during install [@confused-Techie](https://github.com/pulsar-edit/pulsar/pull/1489)
+- Fix crashes in measureHorizontalPositions and updateBlockDecorations for non-rendered rows [@asiloisad](https://github.com/pulsar-edit/pulsar/pull/1490)
+- [archive-view] Bump `ls-archive` => `@pulsar-edit/ls-archive` [@confused-Techie](https://github.com/pulsar-edit/pulsar/pull/1447)
+- [autocomplete-plus] Allow matching suggestions to stay in the list after filtering… even if the first character of the suggestion does not match the first character of what the user typed. [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1428)
+- Remove unmaintained Dockerfile [@DeeDeeG](https://github.com/pulsar-edit/pulsar/pull/1479)
+- Tree-sitter rolling fixes, 1.132 edition [@savetheclocktower](https://github.com/pulsar-edit/pulsar/pull/1429)
+
+### @pulsar-edit/atom-keymap
+
+- feat: add CmdOrCtrl modifier alias for cross-platform keybindings [@asiloisad](https://github.com/pulsar-edit/atom-keymap/pull/8)
+- Remove reference to old package in readme [@Daeraxa](https://github.com/pulsar-edit/atom-keymap/pull/11)
+
+### @pulsar-edit/fuzzy-native
+
+- Explicitly include `cstdint` to make GCC happy [@savetheclocktower](https://github.com/pulsar-edit/fuzzy-native/pull/9)
+
+### @pulsar-edit/ls-archive
+
+- PR from before Pulsar's fork:
+  - Support bzip2 [@YtvwlD](https://github.com/atom/node-ls-archive/pull/14)
+- PRs since Pulsar's fork began:
+  - Adds Testing GH Actions [@confused-Techie](https://github.com/pulsar-edit/node-ls-archive/pull/2)
+  - Rebrand Repository [@confused-Techie](https://github.com/pulsar-edit/node-ls-archive/pull/3)
+  - Manual decaf source [@confused-Techie](https://github.com/pulsar-edit/node-ls-archive/pull/4)
+  - Manual decaf specs [@confused-Techie](https://github.com/pulsar-edit/node-ls-archive/pull/6)
+  - Get tests to run w/ our latest version of NodeJS [@confused-Techie](https://github.com/pulsar-edit/node-ls-archive/pull/5)
+  - Bump almost all dependencies [@confused-Techie](https://github.com/pulsar-edit/node-ls-archive/pull/7)
+  - Bump `tar` dependency [@confused-Techie](https://github.com/pulsar-edit/node-ls-archive/pull/8)
+  - Make this repository publishable to NPM [@confused-Techie](https://github.com/pulsar-edit/node-ls-archive/pull/9)
+
+### @pulsar-edit/text-buffer
+
+- Fix incorrect `isInConflict` logic [@savetheclocktower](https://github.com/pulsar-edit/text-buffer/pull/11)
+
+### terminal
+
+- New package by @savetheclocktower; "Uses XTerm and node-pty." "Based heavily on atomic-terminal, x-terminal-reloaded, and all their predecessors."
+  - See [package README](https://github.com/pulsar-edit/terminal#terminal) for details
+- Fixes terminal:set-selection-as-find-pattern keybind [@Daeraxa](https://github.com/pulsar-edit/terminal/pull/14)
+- Fix context menu commands [@Daeraxa](https://github.com/pulsar-edit/terminal/pull/16)
+- Fix: update keymap selector to work correctly on linux [@Daeraxa](https://github.com/pulsar-edit/terminal/pull/5)
+
+### @pulsar-edit/underscore-plus
+
+- PRs from before Pulsar's fork:
+  - Only decaffeinate [@aminya](https://github.com/atom/underscore-plus/pull/22)
+  - Migrate to Github actions [@darangi](https://github.com/atom/underscore-plus/pull/23)
+- PRs since Pulsar's fork began:
+  - Add cmdorctrl to modifier key maps [@asiloisad](https://github.com/pulsar-edit/underscore-plus/pull/1)
+  - Update all GHA [@confused-Techie](https://github.com/pulsar-edit/underscore-plus/pull/2)
+  - Manually define a default export in order to play better with transpiled code in the Pulsar codebase. [@savetheclocktower](https://github.com/pulsar-edit/underscore-plus/pull/5)
+  - Opt into "loose" mode for transpiling to CommonJS so that the exports can be mocked in specs. [@savetheclocktower](https://github.com/pulsar-edit/underscore-plus/commit/79eb75a068ee98d65ec233acfb90fa2dd72fc159)
+
+### ppm
+
+- Bump bundled Node to 20.16.0, to sync with Electron 30.5.1 in Pulsar core repo [@DeeDeeG](https://github.com/pulsar-edit/ppm/pull/168)
+
+
 ## 1.131.3
 
 * [settings-view] Fix regression with rendering badges on package search results.
